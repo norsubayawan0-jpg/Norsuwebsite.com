@@ -1,0 +1,355 @@
+{% extends 'dashboard/alumni/base.html' %}
+{% load static %}
+
+{% block title %}Academics - NORSU-BSC Alumni Network{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Harvard Editorial - Programs Page */
+    
+    .programs-hero {
+        background: var(--black);
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--crimson);
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .hero-title {
+        color: white;
+        font-family: var(--font-serif);
+        font-size: 4.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+    }
+    
+    .hero-subtitle {
+        color: rgba(255,255,255,0.7);
+        font-size: 1.4rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+    
+    .search-filter-area {
+        background: var(--ivory);
+        padding: 60px 0;
+        border-bottom: 1px solid var(--border-color);
+        margin-bottom: 80px;
+    }
+    
+    .search-box {
+        display: flex;
+        max-width: 800px;
+        margin: 0 auto;
+        gap: 0;
+    }
+    
+    .search-input {
+        flex: 1;
+        padding: 18px 30px;
+        border: 2px solid var(--border-color);
+        border-right: none;
+        font-size: 1.1rem;
+        background: white;
+    }
+    
+    .search-btn {
+        padding: 0 40px;
+        background: var(--crimson);
+        color: white;
+        border: none;
+        font-weight: 800;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    .programs-container {
+        padding-bottom: 120px;
+    }
+
+    .programs-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 40px;
+    }
+
+    .program-card {
+        background: white;
+        padding: 40px;
+        border: 1px solid var(--border-color);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .program-card:hover {
+        border-color: var(--crimson);
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-md);
+    }
+
+    .program-icon-container {
+        width: 100px;
+        height: 100px;
+        margin: 0 auto 30px;
+        background: var(--ivory);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .program-icon-container img {
+        width: 80%;
+        height: 80%;
+        object-fit: contain;
+    }
+
+    .program-name {
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: var(--black);
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .program-description {
+        color: var(--text-secondary);
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 30px;
+        flex-grow: 1;
+    }
+
+    .view-directory-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: var(--black);
+        color: white;
+        text-decoration: none;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.8rem;
+        transition: all 0.3s ease;
+    }
+
+    .view-directory-btn:hover {
+        background: var(--crimson);
+    }
+
+    /* Sub-Programs */
+    .subprograms-container {
+        background: white;
+        padding: 80px 0;
+    }
+
+    .subprogram-card {
+        background: var(--ivory);
+        padding: 40px;
+        border-top: 4px solid var(--crimson);
+        text-align: center;
+    }
+
+    .back-link {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 40px;
+        font-weight: 800;
+        color: var(--crimson);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        text-decoration: none;
+        cursor: pointer;
+    }
+
+    @media (max-width: 1200px) {
+        .programs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    
+    @media (max-width: 768px) {
+        .programs-grid { grid-template-columns: 1fr; }
+        .hero-title { font-size: 3rem; }
+    }
+</style>
+
+<section class="programs-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">ACADEMIC COLLEGES</h1>
+            <p class="hero-subtitle">Exploring excellence across all disciplines of NORSU-BSC</p>
+        </div>
+    </div>
+</section>
+
+<div class="search-filter-area">
+    <div class="container">
+        <div class="search-box">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for a college or academic program...">
+            <button class="search-btn" onclick="filterPrograms()">Search</button>
+        </div>
+    </div>
+</div>
+
+<section class="programs-container" id="mainProgramsSection">
+    <div class="container">
+        <div class="programs-grid" id="programsGrid">
+            
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CAS.png' %}" alt="CAS">
+                </div>
+                <h3 class="program-name">College of Arts and Sciences</h3>
+                <p class="program-description">Fostering innovation in computer science, information technology, and the liberal arts.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Arts and Sciences')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CBA.png' %}" alt="CBA">
+                </div>
+                <h3 class="program-name">College of Business Administration</h3>
+                <p class="program-description">Developing future leaders in business, accountancy, and professional services.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Business Administration')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CIT.png' %}" alt="CIT">
+                </div>
+                <h3 class="program-name">College of Industrial Technology</h3>
+                <p class="program-description">Advancing technical expertise through hands-on industrial and automotive technology.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Industrial Technology')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CTED.png' %}" alt="CTED">
+                </div>
+                <h3 class="program-name">College of Teacher Education</h3>
+                <p class="program-description">Training the next generation of educators for primary and secondary service.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Teacher Education')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CAF.png' %}" alt="CAF">
+                </div>
+                <h3 class="program-name">College of Agriculture and Forestry</h3>
+                <p class="program-description">Pioneering sustainable agricultural practices and environmental stewardship.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Agriculture and Forestry')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+            <div class="program-card">
+                <div class="program-icon-container">
+                    <img src="{% static 'dashboard/images/CCJE.png' %}" alt="CCJE">
+                </div>
+                <h3 class="program-name">College of Criminal Justice Education</h3>
+                <p class="program-description">Excellence in law enforcement, criminal justice, and community safety.</p>
+                <a href="javascript:void(0)" onclick="showSubPrograms('College of Criminal Justice Education')" class="view-directory-btn">
+                    Explore Directory
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="subprogramsSection" class="subprograms-container" style="display: none;">
+    <div class="container">
+        <a onclick="backToPrograms()" class="back-link">← Back to All Colleges</a>
+        <h2 id="collegeName" class="section-title" style="font-family: var(--font-serif); font-size: 3rem; margin-bottom: 60px;"></h2>
+        <div id="subprogramsGrid" class="programs-grid"></div>
+    </div>
+</section>
+
+<script>
+    const collegePrograms = {
+        'College of Arts and Sciences': [
+            {name: 'Bachelor of Science in Information Technology', code: 'BSIT'},
+            {name: 'Bachelor of Science in Computer Science', code: 'BSCS'}
+        ],
+        'College of Business Administration': [
+            {name: 'Bachelor of Science in Business Administration', code: 'BSBA'},
+            {name: 'Bachelor of Science in Office Administration', code: 'BSOA'},
+            {name: 'Bachelor of Science in Hospitality Management', code: 'BSHM'}
+        ],
+        'College of Industrial Technology': [
+            {name: 'Bachelor of Science in Industrial Technology', code: 'BSIT-Tech'}
+        ],
+        'College of Teacher Education': [
+            {name: 'Bachelor of Elementary Education', code: 'BEED'},
+            {name: 'Bachelor of Secondary Education', code: 'BSED'}
+        ],
+        'College of Agriculture and Forestry': [
+            {name: 'Bachelor of Science in Agriculture', code: 'BSA'},
+            {name: 'Bachelor of Science in Forestry', code: 'BSF'}
+        ],
+        'College of Criminal Justice Education': [
+            {name: 'Bachelor of Science in Criminology', code: 'BS Crim'}
+        ]
+    };
+
+    function filterPrograms() {
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        const cards = document.querySelectorAll('.program-card');
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            card.style.display = text.includes(searchTerm) ? 'flex' : 'none';
+        });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', filterPrograms);
+
+    function showSubPrograms(college) {
+        document.getElementById('mainProgramsSection').style.display = 'none';
+        document.querySelector('.search-filter-area').style.display = 'none';
+        const section = document.getElementById('subprogramsSection');
+        section.style.display = 'block';
+        document.getElementById('collegeName').textContent = college;
+        
+        const grid = document.getElementById('subprogramsGrid');
+        grid.innerHTML = '';
+        
+        (collegePrograms[college] || []).forEach(p => {
+            grid.innerHTML += `
+                <div class="subprogram-card">
+                    <h4 style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; margin-bottom: 20px;">${p.name}</h4>
+                    <p style="color: var(--crimson); font-weight: 800; letter-spacing: 0.1em; margin-bottom: 30px;">${p.code}</p>
+                    <a href="/directory/?program=${encodeURIComponent(p.name)}" class="view-directory-btn">View Alumni</a>
+                </div>
+            `;
+        });
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function backToPrograms() {
+        document.getElementById('mainProgramsSection').style.display = 'block';
+        document.querySelector('.search-filter-area').style.display = 'block';
+        document.getElementById('subprogramsSection').style.display = 'none';
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+</script>
+
+{% endblock %}

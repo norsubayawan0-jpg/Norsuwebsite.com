@@ -1,0 +1,337 @@
+{% extends 'dashboard/alumni/base.html' %}
+
+{% block title %}Alumni Directory - NORSU-BSC Alumni Network{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Harvard Editorial - Directory Page */
+    
+    .directory-hero {
+        background: var(--black);
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--crimson);
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .hero-title {
+        color: white;
+        font-family: var(--font-serif);
+        font-size: 4.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+    }
+    
+    .hero-subtitle {
+        color: rgba(255,255,255,0.7);
+        font-size: 1.4rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+    
+    .directory-container {
+        padding: 0 0 120px;
+        background: white;
+        min-height: 80vh;
+    }
+    
+    /* Search Section */
+    .search-section {
+        background: var(--ivory);
+        padding: 10px;
+        margin-bottom: 0px;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+    }
+    
+    .search-form {
+        display: flex;
+        gap: 20px;
+        max-width: 1000px;
+        margin: 0 auto 40px;
+    }
+    
+    .search-input {
+        flex: 1;
+        padding: 18px 30px;
+        border: 2px solid var(--border-color);
+        border-radius: 0;
+        font-size: 1.1rem;
+        color: var(--black);
+        background: white;
+        transition: all 0.3s ease;
+    }
+    
+    .search-input:focus {
+        outline: none;
+        border-color: var(--crimson);
+        box-shadow: 0 10px 30px rgba(165, 28, 48, 0.1);
+    }
+    
+    .btn-search {
+        padding: 0 45px;
+        background: var(--crimson);
+        color: white;
+        border: none;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-search:hover {
+        background: var(--crimson-dark);
+        transform: translateY(-2px);
+    }
+    
+    /* Year Filters */
+    .year-filters {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    
+    .filter-label {
+        font-weight: 800;
+        color: var(--black);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.85rem;
+        margin-right: 15px;
+    }
+    
+    .year-btn {
+        padding: 8px 18px;
+        background: white;
+        color: var(--text-secondary);
+        border: 1px solid var(--border-color);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: all 0.3s ease;
+    }
+    
+    .year-btn:hover, .year-btn.active {
+        background: var(--crimson);
+        color: white;
+        border-color: var(--crimson);
+    }
+    
+    /* Alumni Cards */
+    .alumni-list {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 40px;
+    }
+    
+    .alumni-card {
+        background: white;
+        padding: 40px;
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border-color);
+        transition: transform 0.3s ease;
+        position: relative;
+    }
+    
+    .alumni-card:hover {
+        transform: translateX(10px);
+    }
+    
+    .alumni-avatar-wrapper {
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+        overflow: hidden;
+        border-radius: 0;
+        background: var(--light-gray);
+    }
+    
+    .alumni-avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .alumni-avatar-placeholder {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--crimson);
+        color: white;
+        font-family: var(--font-serif);
+        font-size: 2.5rem;
+        font-weight: 900;
+    }
+    
+    .alumni-info {
+        flex: 1;
+    }
+    
+    .alumni-info h3 {
+        color: var(--black);
+        font-family: var(--font-serif);
+        font-size: 1.8rem;
+        font-weight: 900;
+        margin-bottom: 10px;
+    }
+    
+    .alumni-info .course {
+        color: var(--crimson);
+        font-weight: 800;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 8px;
+        display: block;
+    }
+    
+    .alumni-info .batch {
+        font-size: 1rem;
+        color: var(--text-muted);
+        margin-bottom: 15px;
+    }
+    
+    .alumni-info .position {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        line-height: 1.6;
+        padding-top: 15px;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .latin-honor-badge {
+        position: absolute;
+        top: 20px;
+        right: 0;
+        background: var(--gold);
+        color: white;
+        padding: 6px 14px;
+        font-size: 0.7rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        box-shadow: var(--shadow-sm);
+    }
+    
+    /* Empty State */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 100px 0;
+        border: 2px dashed var(--border-color);
+    }
+
+    @media (max-width: 1200px) {
+        .alumni-list { grid-template-columns: 1fr; }
+        .search-form { flex-direction: column; }
+        .btn-search { padding: 18px; }
+    }
+</style>
+
+<section class="directory-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">
+                {% if selected_program %}
+                    {{ selected_program|upper }}
+                {% else %}
+                    ALUMNI DIRECTORY
+                {% endif %}
+            </h1>
+            <p class="hero-subtitle">
+                {% if selected_program %}
+                    Explore the professional accomplishments of our {{ selected_program }} graduates
+                {% else %}
+                    Discover and re-engage with the global network of Negros Oriental State University graduates
+                {% endif %}
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="directory-container">
+    <div class="search-section">
+        <div class="container">
+            <form action="{% url 'directory' %}" method="get" class="search-form">
+                <input type="text" name="q" value="{{ query|default:'' }}" placeholder="Search by name, course, or industry..." class="search-input">
+                {% if selected_program %}
+                <input type="hidden" name="program" value="{{ selected_program }}">
+                {% endif %}
+                <button type="submit" class="btn-search">Search Directory</button>
+            </form>
+            
+            <div class="year-filters">
+                <span class="filter-label">Filter by Class:</span>
+                <a href="{% url 'directory' %}?year=2025{% if selected_program %}&program={{ selected_program }}{% endif %}" class="year-btn {% if selected_year == '2025' %}active{% endif %}">2025</a>
+                <a href="{% url 'directory' %}?year=2026{% if selected_program %}&program={{ selected_program }}{% endif %}" class="year-btn {% if selected_year == '2026' %}active{% endif %}">2026</a>
+                <a href="{% url 'directory' %}?year=2027{% if selected_program %}&program={{ selected_program }}{% endif %}" class="year-btn {% if selected_year == '2027' %}active{% endif %}">2027</a>
+                {% if selected_year or query %}
+                <a href="{% url 'directory' %}{% if selected_program %}?program={{ selected_program }}{% endif %}" class="year-btn">Clear All</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="alumni-list">
+            {% for person in alumni %}
+            <div class="alumni-card">
+                {% if person.latin_honors %}
+                <div class="latin-honor-badge">
+                    {{ person.latin_honors }}
+                </div>
+                {% endif %}
+                
+                <div class="alumni-avatar-wrapper">
+                    {% if person.image %}
+                    <img src="{{ person.image.url }}" alt="{{ person.name }}">
+                    {% else %}
+                    <div class="alumni-avatar-placeholder">
+                        {{ person.name|first }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="alumni-info">
+                    <span class="course">{{ person.course }}</span>
+                    <h3>{{ person.name }}</h3>
+                    <p class="batch">Class of {{ person.batch }}</p>
+                    {% if person.position %}
+                    <p class="position">
+                        {{ person.position }}
+                        {% if person.company %}<br><span style="color: var(--text-muted); font-size: 0.9rem;">{{ person.company }}</span>{% endif %}
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <div style="font-size: 4rem; margin-bottom: 24px; color: var(--light-gray);">🎓</div>
+                <h3 style="font-family: var(--font-serif); color: var(--black); font-size: 1.8rem; margin-bottom: 12px;">No alumni found</h3>
+                <p style="color: var(--text-secondary);">We couldn't find any graduates matching your search criteria.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

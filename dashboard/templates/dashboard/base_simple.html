@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NORSU Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'dashboard/css/navbar.css' %}">
+    <link rel="stylesheet" href="{% static 'dashboard/css/styles.css' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Centralized navbar logic is handled within navbar.html
+            // This base block preserves space for global non-nav interactions
+        });
+    </script>
+    
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

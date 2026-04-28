@@ -1,0 +1,930 @@
+{% extends 'dashboard/base.html' %}
+
+{% load static %}
+
+{% block header %}
+<!-- Removed header for About page -->
+{% endblock %}
+
+{% block title %}About NORSU - Negros Oriental State University{% endblock %}
+
+{% block extra_css %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+    :root {
+        /* Harvard-inspired Palette - Maximum Contrast */
+        --h-crimson: #A51C30;
+        --h-black: #000000;
+        --h-dark-gray: #111111;
+        --h-light-gray: #FAFAFA;
+        --h-white: #FFFFFF;
+        --h-border: #C0C0C0;
+
+        --font-heading: 'Lora', 'Crimson Pro', serif;
+        --font-body: 'Source Sans 3', sans-serif;
+
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .about-page {
+        font-family: var(--font-body);
+        color: var(--h-black);
+        background: var(--h-white);
+        line-height: 1.8;
+        margin: 0;
+        padding: 0;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Editorial Hero Section */
+    .hero-section {
+        position: relative;
+        width: 100%;
+        min-height: 70vh;
+        display: flex;
+        align-items: center;
+        background: url("{% static 'dashboard/images/theater.jpg' %}") center/cover no-repeat;
+        background-attachment: fixed;
+    }
+
+    .hero-section::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(5, 5, 5, 0.95) 0%, rgba(5, 5, 5, 0.7) 60%, rgba(5, 5, 5, 0.4) 100%);
+        z-index: 1;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1200px;
+        width: 100%;
+        margin: 0 auto;
+        padding: 100px 40px;
+    }
+
+    .hero-subtitle {
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--h-white);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .hero-subtitle::before {
+        content: '';
+        display: block;
+        width: 40px;
+        height: 3px;
+        background-color: var(--h-crimson);
+    }
+
+    .hero-title {
+        font-family: var(--font-heading);
+        font-size: clamp(3.5rem, 7vw, 6rem);
+        font-weight: 700;
+        line-height: 1;
+        color: var(--h-white);
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+        font-family: var(--font-heading);
+        font-size: clamp(1.35rem, 2vw, 1.85rem);
+        color: #FFFFFF;
+        max-width: 700px;
+        font-weight: 400;
+        font-style: italic;
+        line-height: 1.6;
+    }
+
+    /* Base Editorial Layout Styles */
+    .section-wrapper {
+        padding: 100px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .section-label {
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        color: var(--h-crimson);
+        margin-bottom: 1.5rem;
+        display: block;
+    }
+
+    /* President Section - Journalistic Split */
+    .leadership-section {
+        position: relative;
+        padding: 120px 40px;
+        background: var(--h-white);
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .leadership-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem;
+        align-items: center;
+    }
+
+    @media(min-width: 900px) {
+        .leadership-grid {
+            grid-template-columns: 5fr 7fr;
+        }
+    }
+
+    .leadership-image-wrap {
+        position: relative;
+    }
+
+    .leadership-image-wrap::after {
+        content: '';
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        width: 100%;
+        height: 100%;
+        border: 2px solid var(--h-crimson);
+        z-index: 0;
+    }
+
+    .leadership-image {
+        width: 100%;
+        aspect-ratio: 3/4;
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        background: #f0f0f0;
+    }
+
+    .leadership-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(10%) contrast(110%);
+    }
+
+    .leadership-info {
+        position: relative;
+        z-index: 2;
+    }
+
+    .leadership-role {
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.2rem;
+        color: var(--h-crimson);
+        margin-bottom: 1rem;
+        border-bottom: 2px solid var(--h-border);
+        padding-bottom: 1rem;
+        display: inline-block;
+    }
+
+    .leadership-name {
+        font-family: var(--font-heading);
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: var(--h-black);
+        margin-bottom: 1.5rem;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+    }
+
+    .leadership-quote {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-style: italic;
+        font-weight: 500;
+        color: var(--h-black);
+        line-height: 1.6;
+        padding-left: 2rem;
+        border-left: 5px solid var(--h-crimson);
+        margin-bottom: 2rem;
+    }
+
+    /* Core Values & Mission Area */
+    .core-section {
+        background: var(--h-light-gray);
+        padding: 120px 40px;
+        border-top: 2px solid var(--h-border);
+        border-bottom: 2px solid var(--h-border);
+    }
+
+    .core-container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .vision-mission-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        margin-bottom: 5rem;
+    }
+
+    @media(min-width: 800px) {
+        .vision-mission-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    .editorial-block {
+        background: var(--h-white);
+        padding: 3rem;
+        border-top: 8px solid var(--h-crimson);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .editorial-block[data-type="mission"] {
+        background: var(--h-black);
+        color: var(--h-white);
+        border-top: 8px solid var(--h-crimson);
+    }
+
+    .editorial-title {
+        font-family: var(--font-heading);
+        font-size: 2.25rem;
+        margin-bottom: 1.5rem;
+        font-weight: 600;
+    }
+
+    .editorial-block[data-type="mission"] .editorial-title {
+        color: var(--h-white);
+    }
+
+    .editorial-content {
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--h-black);
+        line-height: 1.8;
+    }
+
+    .editorial-block[data-type="mission"] .editorial-content {
+        color: #FFFFFF;
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    /* Rich text content from CKEditor */
+    [data-field] p {
+        margin: 0 0 0.75em 0;
+    }
+
+    [data-field] p:last-child {
+        margin-bottom: 0;
+    }
+
+    /* Details Grid */
+    .details-section {
+        padding: 120px 40px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .details-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 4rem;
+    }
+
+    @media(min-width: 992px) {
+        .details-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    .text-module {
+        position: relative;
+        padding-top: 2rem;
+        border-top: 2px solid var(--h-border);
+    }
+
+    .text-module::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background: var(--h-crimson);
+        transition: width 0.3s ease;
+    }
+
+    .text-module:hover::before {
+        width: 100px;
+    }
+
+    .text-module-title {
+        font-family: var(--font-heading);
+        font-size: 1.8rem;
+        color: var(--h-black);
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+
+    .text-module-content {
+        font-size: 1.15rem;
+        font-weight: 500;
+        color: var(--h-black);
+        line-height: 1.8;
+    }
+
+    /* History Narrative Elements */
+    .history-section {
+        background: var(--h-black);
+        color: #FFFFFF;
+        padding: 120px 40px;
+    }
+
+    .history-inner {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .history-pretitle {
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.25em;
+        color: var(--h-crimson);
+        margin-bottom: 1rem;
+        display: block;
+        text-align: center;
+    }
+
+    .history-title {
+        font-family: var(--font-heading);
+        font-size: clamp(3rem, 5vw, 4.5rem);
+        color: var(--h-white);
+        text-align: center;
+        margin-bottom: 4rem;
+        font-weight: 600;
+    }
+
+    .history-content p {
+        font-family: var(--font-heading);
+        font-size: 1.35rem;
+        line-height: 2.2;
+        color: #FFFFFF;
+        margin-bottom: 2.5rem;
+    }
+
+    .history-content p::first-letter {
+        font-family: var(--font-heading);
+        color: var(--h-crimson);
+        float: left;
+        font-size: 5.5rem;
+        line-height: 0.8;
+        padding-right: 0.75rem;
+        padding-top: 0.25rem;
+        font-weight: 700;
+    }
+
+    /* Call to Action - Academic Publication Style */
+    .cta-section {
+        padding: 120px 40px;
+        background: var(--h-white);
+        text-align: center;
+        border-top: 2px solid var(--h-border);
+    }
+
+    .cta-container {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .cta-title {
+        font-family: var(--font-heading);
+        font-size: 2.75rem;
+        color: var(--h-black);
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+    }
+
+    .cta-desc {
+        font-size: 1.25rem;
+        font-weight: 500;
+        color: var(--h-black);
+        margin-bottom: 3rem;
+        line-height: 1.8;
+    }
+
+    .btn-editorial {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 48px;
+        background: transparent;
+        color: var(--h-crimson);
+        border: 2px solid var(--h-crimson);
+        font-family: var(--font-body);
+        font-weight: 700;
+        font-size: 1.05rem;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+        text-decoration: none;
+        transition: var(--transition);
+        cursor: pointer;
+    }
+
+    .btn-editorial:hover {
+        background: var(--h-crimson);
+        color: var(--h-white);
+    }
+
+    .btn-editorial i {
+        font-size: 1.3rem;
+    }
+
+    @media(max-width: 768px) {
+        .hero-content {
+            padding: 80px 20px;
+        }
+
+        .leadership-section,
+        .core-section,
+        .details-section,
+        .history-section,
+        .cta-section {
+            padding: 60px 20px;
+        }
+
+        .leadership-image-wrap::after {
+            display: none;
+        }
+
+        .history-content p::first-letter {
+            font-size: 4rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="about-page">
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <span class="hero-subtitle">University Overview</span>
+            <h1 class="hero-title">About NORSU</h1>
+            <p class="hero-desc">Advancing progressive leadership, excellence in education, and impactful research since
+                our founding.</p>
+        </div>
+    </header>
+
+    <!-- Leadership Section -->
+    <section class="leadership-section" aria-labelledby="president-heading">
+        <div class="leadership-grid">
+            <div class="leadership-image-wrap">
+                <div class="leadership-image">
+                    <img id="presidentPhotoImg" src="{% static 'dashboard/images/pres.png' %}"
+                        data-default-src="{% static 'dashboard/images/pres.png' %}" alt="University President">
+                </div>
+            </div>
+            <div class="leadership-info">
+                <span class="leadership-role" id="presidentRole">Loading...</span>
+                <h2 class="leadership-name" id="president-heading">
+                    <span id="presidentName">Loading...</span>
+                </h2>
+                <div class="leadership-quote">
+                    "Providing progressive leadership to fulfill the university's mission of academic excellence, global
+                    recognition, and impactful societal contribution."
+                </div>
+                <div class="text-module-content" style="max-width: 600px;">
+                    We are dedicated to shaping effective leaders to serve Philippine society and the world through
+                    advanced instruction, impactful research, and sustainable extension.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Grid -->
+    <section class="core-section" id="contentArea" aria-live="polite">
+        <div class="core-container">
+            <span class="section-label">Founding Principles</span>
+
+            <div class="vision-mission-grid">
+                <div class="editorial-block" id="mission" data-type="mission">
+                    <h2 class="editorial-title">Our Mission</h2>
+                    <div class="editorial-content" data-field="mission"></div>
+                </div>
+
+                <div class="editorial-block" id="vision" data-type="vision">
+                    <h2 class="editorial-title">Our Vision</h2>
+                    <div class="editorial-content" data-field="vision"></div>
+                </div>
+            </div>
+
+            <div class="text-module"
+                style="background: var(--h-white); padding: 3rem; border: 2px solid var(--h-border);">
+                <h3 class="text-module-title">General Mandate</h3>
+                <div class="text-module-content" data-field="generalMandate"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Details Section -->
+    <section class="details-section">
+        <span class="section-label">Strategic Priorities</span>
+        <div class="details-grid">
+            <div class="text-module" id="strategic-goals">
+                <h3 class="text-module-title">Strategic Goals</h3>
+                <div class="text-module-content" data-field="strategicGoals"></div>
+            </div>
+            <div class="text-module" id="core-values">
+                <h3 class="text-module-title">Core Values</h3>
+                <div class="text-module-content" data-field="coreValues"></div>
+            </div>
+            <div class="text-module" id="quality-policy">
+                <h3 class="text-module-title">Quality Policy</h3>
+                <div class="text-module-content" data-field="qualityPolicy"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section class="history-section" id="norsu-history">
+        <div class="history-inner">
+            <span class="history-pretitle">The Origins</span>
+            <h2 class="history-title">Institutional History</h2>
+            <div class="history-content">
+                <p id="norsu-history-content">
+                    Loading history...
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <span class="section-label">Official Documentation</span>
+            <h2 class="cta-title">University Profile</h2>
+            <p class="cta-desc">For a formalized and comprehensive overview of Negros Oriental State University's
+                institutional information, including our policy, mandate, and history, please retrieve the official
+                document.</p>
+            <button onclick="downloadNORSUPDF();" class="btn-editorial">
+                <i class="fas fa-file-pdf"></i>
+                Download Document
+            </button>
+        </div>
+    </section>
+
+</div>
+<script src="{% static 'dashboard/js/aboutnorsu.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+    // Load University Information from localStorage (connected to admin dashboard)
+    function loadUniversityInfo() {
+        try {
+            console.log('Loading university information from localStorage...');
+
+            // Load President Profile from localStorage
+            const presidentData = JSON.parse(localStorage.getItem('superAdminPresidentInfo') || 'null');
+            console.log('President data from localStorage:', presidentData);
+
+            if (presidentData) {
+                // Update president information
+                const presidentName = document.getElementById('presidentName');
+                const presidentRole = document.getElementById('presidentRole');
+                const presidentPhoto = document.getElementById('presidentPhotoImg');
+
+                if (presidentName) presidentName.textContent = presidentData.name || 'Loading...';
+                if (presidentRole) presidentRole.textContent = presidentData.role || 'University President';
+                if (presidentPhoto) {
+                    const defaultSrc = presidentPhoto.getAttribute('data-default-src') || presidentPhoto.src;
+                    presidentPhoto.onerror = function () {
+                        presidentPhoto.onerror = null;
+                        presidentPhoto.src = defaultSrc;
+                    };
+
+                    if (presidentData.photo) {
+                        presidentPhoto.src = presidentData.photo;
+                    } else if (presidentData.image) {
+                        presidentPhoto.src = presidentData.image;
+                    } else {
+                        presidentPhoto.src = defaultSrc;
+                    }
+                }
+            }
+
+            // Load University Information from localStorage
+            const infoData = JSON.parse(localStorage.getItem('superAdminNORSUInfo') || '[]');
+            console.log('University info from localStorage:', infoData);
+
+            if (infoData && infoData.length > 0) {
+                // Get the latest info (first item or most recent)
+                const info = infoData[infoData.length - 1];
+                console.log('Using university info:', info);
+
+                // Update all university information fields
+                const fields = {
+                    'generalMandate': info.generalMandate,
+                    'vision': info.vision,
+                    'mission': info.mission,
+                    'strategicGoals': info.strategicGoals,
+                    'coreValues': info.coreValues,
+                    'qualityPolicy': info.qualityPolicy
+                };
+
+                Object.keys(fields).forEach(fieldId => {
+                    const element = document.querySelector(`[data-field="${fieldId}"]`);
+                    if (element && fields[fieldId]) {
+                        element.innerHTML = fields[fieldId];
+                    }
+                });
+            }
+
+            // Load NORSU History from localStorage
+            const historyData = JSON.parse(localStorage.getItem('superAdminHistoryInfo') || 'null');
+            console.log('History data from localStorage:', historyData);
+
+            if (historyData && historyData.body) {
+                const historyContent = document.getElementById('norsu-history-content');
+                if (historyContent) {
+                    historyContent.textContent = historyData.body;
+                }
+            }
+
+        } catch (error) {
+            console.error('Error loading university information:', error);
+
+            // Fallback to default values
+            const presidentName = document.getElementById('presidentName');
+            const presidentRole = document.getElementById('presidentRole');
+            const historyContent = document.getElementById('norsu-history-content');
+
+            if (presidentName) presidentName.textContent = 'DR. NOEL MARJON E. YASI';
+            if (presidentRole) presidentRole.textContent = 'University President';
+            if (historyContent) historyContent.textContent = 'NORSU Bayawan-Sta. Catalina Campus traces its origins to July 5, 1947, when Tolong Junior High School (TJHS) was established through the initiative of Mayor Telesforo Gargantiel, Sr. The institution evolved through several names: Tolong High School (1950), Negros Oriental Rural School (1953), Negros Oriental National Agricultural School (1963), Central Visayas Polytechnic College Bayawan-Sta. Catalina Campus (2000), and finally Negros Oriental State University Bayawan-Sta. Catalina Campus (2004-present). The campus spans 78.5 hectares across Bayawan City and Sta. Catalina, and has been led by distinguished administrators including Dr. Letecia C. Trayvilla, who has served as Campus Administrator since 2009.';
+        }
+    }
+
+    // Listen for storage changes (real-time updates from admin dashboard)
+    function setupStorageListener() {
+        window.addEventListener('storage', function (e) {
+            console.log('Storage changed:', e.key);
+
+            if (e.key === 'superAdminPresidentInfo' ||
+                e.key === 'superAdminNORSUInfo' ||
+                e.key === 'superAdminHistoryInfo') {
+                console.log('University data updated in admin, refreshing page...');
+                loadUniversityInfo();
+            }
+        });
+
+        // Also listen for custom events from admin dashboard
+        window.addEventListener('norsuDataUpdated', function () {
+            console.log('NORSU data updated event received');
+            loadUniversityInfo();
+        });
+    }
+
+    // Load university information when page loads
+    document.addEventListener('DOMContentLoaded', function () {
+        loadUniversityInfo();
+        setupStorageListener();
+
+        // Refresh data every 30 seconds (shorter interval for real-time updates)
+        setInterval(loadUniversityInfo, 30000);
+    });
+
+    // Manual refresh function
+    function refreshUniversityInfo() {
+        loadUniversityInfo();
+    }
+</script>
+<script>
+    function downloadNORSUPDF() {
+        try {
+            // Check if jsPDF is loaded
+            if (typeof window.jspdf === 'undefined') {
+                alert('PDF library is loading. Please try again in a moment.');
+                return;
+            }
+
+            const { jsPDF } = window.jspdf;
+
+            // Create new PDF document
+            const doc = new jsPDF({
+                orientation: 'portrait',
+                unit: 'mm',
+                format: 'a4'
+            });
+
+            // Set font
+            doc.setFont('helvetica');
+
+            // Add title
+            doc.setFontSize(20);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Negros Oriental State University (NORSU)', 20, 30);
+
+            // Add subtitle
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'normal');
+            doc.text('University Information', 20, 45);
+
+            // Add line separator
+            doc.setDrawColor(0, 120, 212);
+            doc.setLineWidth(0.5);
+            doc.line(20, 50, 190, 50);
+
+            let yPosition = 60;
+
+            // Add General Mandate
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('General Mandate:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const mandateText = 'The general mandate of Negros Oriental State University is expressed in Section 2 of Republic Act 9299 herein quoted as follows: "The University shall primarily provide advanced education, higher technological, professional instruction and training in the fields of arts, sciences, education, commerce, agriculture and forestry, and fishery and other related fields of study. It shall also promote research and extension services and provide progressive leadership in its areas of specialization." Quoted hereunder, Section 3 of RA 9299 provides for the curricular offerings of the State University, to wit: "The University shall offer undergraduate and graduate studies in the fields of arts and sciences, philosophy, literature, mass communication, teacher education, agriculture and forestry, fishery, engineering and architecture, maritime education, industrial and information technology, hotel, and restaurant management, tourism, public health, criminology, volcanology/geology, public administration, business and accountancy, law, medicine, nontraditional courses and other degrees within its areas of specialization and according to its capabilities as the Board of Regents may deem necessary to carry out its objectives, particularly to meet the needs of the province of Negros Oriental and the region." In addition to this, the law provides that "The University shall maintain and operate a laboratory high school if it has a College of Education. Otherwise, the existing laboratory high school shall be allowed to remain and operate until the existing students shall have completed their high school education." In so far as administration is concerned, the law provides that "the University shall have the general powers of a corporation set forth in Batas Pambansa Blg. 68, as amended, otherwise known as "The Corporation Code of the Philippines." The administration of the University and the exercise of its corporate powers shall be vested exclusively in the Board of Regents and the President of the University insofar as authorized by the Board.';
+
+            // Check if we need a new page
+            if (yPosition > 200) {
+                doc.addPage();
+                yPosition = 30;
+            }
+
+            const mandateLines = doc.splitTextToSize(mandateText, 170);
+            mandateLines.forEach(line => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 30;
+                }
+                doc.text(line, 20, yPosition);
+                yPosition += 6;
+            });
+
+            yPosition += 10;
+
+            // Check if we need a new page for Vision
+            if (yPosition > 250) {
+                doc.addPage();
+                yPosition = 30;
+            }
+
+            // Add Vision
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Vision:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            doc.text('A globally recognized state university.', 20, yPosition);
+            yPosition += 15;
+
+            // Add Mission
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Mission:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const missionText = 'Negros Oriental State University delivers global excellence through advanced instruction, impactful research, and sustainable extension, with strategic partnerships and modern infrastructure shaping effective leaders to serve the Philippine society and the world.';
+            const missionLines = doc.splitTextToSize(missionText, 170);
+            missionLines.forEach(line => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 30;
+                }
+                doc.text(line, 20, yPosition);
+                yPosition += 6;
+            });
+
+            yPosition += 10;
+
+            // Add Strategic Goals
+            if (yPosition > 250) {
+                doc.addPage();
+                yPosition = 30;
+            }
+
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Strategic Goals:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const goals = [
+                'A - Achieve global recognition by program excellence',
+                'S - Strengthen research through impactful innovation',
+                'P - Promote enhanced community extension services',
+                'I - Integrate partnerships and international relations',
+                'R - Revitalize infrastructure with operational systems',
+                'E - Enrich student life and leadership opportunities'
+            ];
+
+            goals.forEach(goal => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 30;
+                }
+                doc.text(goal, 25, yPosition);
+                yPosition += 6;
+            });
+
+            yPosition += 10;
+
+            // Add Core Values
+            if (yPosition > 250) {
+                doc.addPage();
+                yPosition = 30;
+            }
+
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Core Values:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const values = [
+                'S - Spirituality',
+                'H - Honesty',
+                'I - Innovation',
+                'N - Nurturance',
+                'E - Excellence'
+            ];
+
+            values.forEach(value => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 30;
+                }
+                doc.text(value, 25, yPosition);
+                yPosition += 6;
+            });
+
+            yPosition += 10;
+
+            // Add Quality Policy
+            if (yPosition > 250) {
+                doc.addPage();
+                yPosition = 30;
+            }
+
+            doc.setFontSize(14);
+            doc.setFont('helvetica', 'bold');
+            doc.text('Quality Policy:', 20, yPosition);
+            yPosition += 10;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            const policyText = 'Negros Oriental State University commits to delivering quality instruction, research, extension and production. We ensure compliance with all statutory and regulatory requirements and continuously work to improve our management system to meet our quality objectives.';
+            const policyLines = doc.splitTextToSize(policyText, 170);
+            policyLines.forEach(line => {
+                if (yPosition > 270) {
+                    doc.addPage();
+                    yPosition = 30;
+                }
+                doc.text(line, 20, yPosition);
+                yPosition += 6;
+            });
+
+            // Add footer
+            doc.setFontSize(10);
+            doc.setFont('helvetica', 'italic');
+            doc.text(`Generated on: ${new Date().toLocaleDateString()}`, 20, 280);
+
+            // Save the PDF
+            doc.save('NORSU_Information.pdf');
+
+            // Show success message
+            setTimeout(() => {
+                alert('NORSU PDF downloaded successfully!');
+            }, 500);
+
+        } catch (error) {
+            console.error('PDF generation error:', error);
+            alert('There was an error generating the PDF. Please try again.');
+        }
+    }
+
+
+</script>
+
+
+{% endblock %}

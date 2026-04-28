@@ -1,0 +1,375 @@
+{% extends 'dashboard/alumni/base.html' %}
+
+{% block title %}Events - NORSU-BSC Alumni Network{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Harvard Editorial - Events Page */
+    
+    .events-hero {
+        background: var(--black);
+        padding: 120px 0 80px;
+        position: relative;
+        overflow: hidden;
+        border-bottom: 4px solid var(--crimson);
+    }
+    
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    .hero-title {
+        color: white;
+        font-family: var(--font-serif);
+        font-size: 4.5rem;
+        font-weight: 900;
+        margin-bottom: 1.5rem;
+        letter-spacing: -0.03em;
+    }
+    
+    .hero-subtitle {
+        color: rgba(255,255,255,0.7);
+        font-size: 1.4rem;
+        font-weight: 400;
+        letter-spacing: 0.01em;
+    }
+    
+    .filter-bar {
+        background: var(--ivory);
+        padding: 40px;
+        border-bottom: 1px solid var(--border-color);
+        position: sticky;
+        top: 130px;
+        z-index: 100;
+    }
+    
+    .filter-controls {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+        padding: 10px 24px;
+        border: 1px solid var(--border-color);
+        background: white;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        font-size: 0.8rem;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+        background: var(--crimson);
+        color: white;
+        border-color: var(--crimson);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(165, 28, 48, 0.2);
+    }
+    
+    .events-container {
+        padding: 80px 0 120px;
+        background: white;
+        min-height: 80vh;
+    }
+    
+    .events-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 60px;
+    }
+    
+    .event-card {
+        background: white;
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 40px;
+        transition: all 0.4s ease;
+        padding-bottom: 40px;
+        border-bottom: 1px solid var(--border-color);
+    }
+    
+    .event-card:hover {
+        transform: translateX(10px);
+    }
+    
+    .event-date-section {
+        background-color: var(--light-gray);
+        padding: 40px 20px;
+        text-align: center;
+        height: fit-content;
+        border-top: 4px solid var(--crimson);
+    }
+    
+    .date-day {
+        display: block;
+        font-family: var(--font-serif);
+        font-size: 4.5rem;
+        font-weight: 900;
+        color: var(--crimson);
+        line-height: 1;
+        margin-bottom: 5px;
+    }
+    
+    .date-month {
+        display: block;
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--black);
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+    }
+    
+    .event-content {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .event-badge {
+        display: inline-block;
+        color: var(--crimson);
+        font-size: 0.85rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.15em;
+    }
+    
+    .event-card h3 {
+        color: var(--black);
+        font-family: var(--font-serif);
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        line-height: 1.2;
+        font-weight: 900;
+    }
+    
+    .event-card p {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        margin-bottom: 25px;
+        font-size: 1.05rem;
+    }
+    
+    .event-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: 30px;
+    }
+    
+    .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 500;
+    }
+    
+    .event-actions {
+        display: flex;
+        gap: 20px;
+    }
+    
+    .rsvp-btn {
+        flex: 1;
+        padding: 14px 28px;
+        background: var(--crimson);
+        color: white;
+        border: none;
+        border-radius: 0;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .rsvp-btn:hover {
+        background: var(--crimson-dark);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 15px rgba(165, 28, 48, 0.3);
+    }
+    
+    .details-btn {
+        flex: 1;
+        padding: 14px 28px;
+        background: white;
+        color: var(--black);
+        border: 2px solid var(--black);
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 0.9rem;
+    }
+    
+    .details-btn:hover {
+        background: var(--black);
+        color: white;
+    }
+    
+    .virtual-badge {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--gold);
+        color: white;
+        padding: 6px 14px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+    
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 100px 0;
+        border: 2px dashed var(--border-color);
+    }
+    
+    .empty-icon {
+        font-size: 4rem;
+        margin-bottom: 24px;
+        color: var(--light-gray);
+    }
+    
+    @media (max-width: 1200px) {
+        .events-grid {
+            grid-template-columns: 1fr;
+            gap: 60px;
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .hero-title { font-size: 3rem; }
+        .event-card { grid-template-columns: 1fr; gap: 20px; }
+        .event-date-section { width: 100%; display: flex; align-items: center; justify-content: center; gap: 20px; padding: 20px; }
+        .date-day { font-size: 3rem; margin-bottom: 0; }
+    }
+</style>
+
+<section class="events-hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">ALUMNI EVENTS</h1>
+            <p class="hero-subtitle">Connect, network, and grow with the NORSU-BSC Alumni Association</p>
+        </div>
+    </div>
+</section>
+
+<div class="filter-bar">
+    <div class="container">
+        <div class="filter-controls">
+            <button class="filter-btn active" onclick="filterEvents('all')">All Events</button>
+            <button class="filter-btn" onclick="filterEvents('networking')">Networking</button>
+            <button class="filter-btn" onclick="filterEvents('reunion')">Reunions</button>
+            <button class="filter-btn" onclick="filterEvents('workshop')">Workshops</button>
+            <button class="filter-btn" onclick="filterEvents('social')">Social</button>
+            <button class="filter-btn" onclick="filterEvents('virtual')">Virtual</button>
+        </div>
+    </div>
+</div>
+
+<section class="events-container">
+    <div class="container">
+        <div class="events-grid">
+            {% for event in events %}
+            <div class="event-card" data-type="{{ event.event_type|lower }}">
+                {% if event.is_virtual %}
+                <div class="virtual-badge">🌐 Virtual</div>
+                {% endif %}
+                
+                <div class="event-date-section">
+                        <span class="date-day">{{ event.date.day }}</span>
+                        <span class="date-month">{{ event.date|date:"F" }}</span>
+                </div>
+                
+                <div class="event-content">
+                    <div class="event-badge">{{ event.event_type }}</div>
+                    <h3>{{ event.title }}</h3>
+                    <p>{{ event.description|truncatewords:20 }}</p>
+                    
+                    <div class="event-meta">
+                        <div class="meta-item">
+                            {% if event.is_virtual %}
+                            🌐 Virtual Session
+                            {% else %}
+                            📍 {{ event.location }}
+                            {% endif %}
+                        </div>
+                        <div class="meta-item" style="color: var(--crimson);">
+                            👥 {{ event.attendees_count|default:"0" }} Attending
+                        </div>
+                    </div>
+                    
+                    <div class="event-actions">
+                        <button class="rsvp-btn" onclick="rsvpEvent('{{ event.title }}')">
+                            <i class="fas fa-calendar-check" style="margin-right: 8px; color: #FFD700;"></i>RSVP Now
+                        </button>
+                        <button class="details-btn" onclick="viewDetails('{{ event.id }}')">
+                            <i class="fas fa-info-circle" style="margin-right: 8px; color: #87CEEB;"></i>Details
+                        </button>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-state">
+                <div class="empty-icon">📅</div>
+                <h2 style="color: #1e3a5f; margin-bottom: 1rem;">No Upcoming Events</h2>
+                <p style="color: #4a5568;">Check back soon for exciting alumni events and gatherings!</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<script>
+function filterEvents(type) {
+    const cards = document.querySelectorAll('.event-card');
+    const buttons = document.querySelectorAll('.filter-btn');
+    
+    // Update active button
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+    
+    // Filter cards
+    cards.forEach(card => {
+        if (type === 'all') {
+            card.style.display = 'flex';
+            card.style.animation = 'fadeIn 0.5s ease';
+        } else if (type === 'virtual') {
+            const isVirtual = card.querySelector('.virtual-badge');
+            card.style.display = isVirtual ? 'flex' : 'none';
+        } else {
+            const cardType = card.getAttribute('data-type');
+            card.style.display = cardType === type ? 'flex' : 'none';
+        }
+    });
+}
+
+function rsvpEvent(eventTitle) {
+    alert('RSVP functionality for "' + eventTitle + '" will be implemented soon!\n\nYou will receive a confirmation email once you register.');
+}
+
+function viewDetails(eventId) {
+    alert('Event details page will be implemented soon!\n\nEvent ID: ' + eventId);
+}
+</script>
+
+{% endblock %}
